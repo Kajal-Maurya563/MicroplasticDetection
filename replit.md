@@ -11,10 +11,12 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes (November 13, 2025)
 
 **Complete Frontend Implementation**:
-- Created modern HTML/CSS frontend with three templates (layout.html, index.html, result.html)
+- Created modern HTML/CSS frontend with four templates (layout.html, index.html, result.html, architecture.html)
 - Implemented responsive design with light blue/purple gradient theme
 - Added file upload form with image-only validation
 - Created result display page showing uploaded images and detection predictions
+- Added architecture page with placeholder diagram and system components overview
+- Added header navigation (Home, Architecture) for easy page access
 - Configured Flask app with secure file handling
 - Set up workflow to run on port 5000
 - Added .gitignore for Python projects
@@ -39,9 +41,15 @@ Preferred communication style: Simple, everyday language.
 - **Accessibility**: Proper semantic HTML, clear visual hierarchy, and touch-friendly button sizes
 
 **Template Structure**:
-- **layout.html**: Base template with header (logo + tagline), main content area, and footer
+- **layout.html**: Base template with header (logo + tagline + navigation), main content area, and footer
 - **index.html**: Upload page with file input, custom styled drag-area, and submit button
 - **result.html**: Results page displaying uploaded image and detection prediction with "Go Back" button
+- **architecture.html**: Architecture overview page with diagram and key components grid
+
+**Navigation**:
+- Header navigation bar with links to Home and Architecture pages
+- Responsive navigation that stacks vertically on mobile devices
+- Hover effects for better user experience
 
 ### Backend Architecture
 
@@ -62,6 +70,7 @@ Preferred communication style: Simple, everyday language.
 
 **Routing Structure**:
 - `GET /` - Upload form page (renders index.html)
+- `GET /architecture` - System architecture page (renders architecture.html)
 - `POST /predict` - Handles file upload, saves image, returns detection results (renders result.html)
 
 **Error Handling**:
@@ -161,9 +170,11 @@ Expected packages for machine learning integration:
 ├── templates/                  # HTML templates
 │   ├── layout.html            # Base template with header/footer
 │   ├── index.html             # Upload page
-│   └── result.html            # Results display page
+│   ├── result.html            # Results display page
+│   └── architecture.html      # System architecture page
 ├── static/                     # Static assets
 │   ├── style.css              # Main stylesheet
+│   ├── images/                # Static images (diagrams, logos)
 │   └── uploads/               # Uploaded images directory
 ├── .gitignore                 # Git ignore rules for Python
 ├── pyproject.toml             # Python project configuration (uv)
