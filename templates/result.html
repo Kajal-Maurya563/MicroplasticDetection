@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Detection Result{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Detection Result</h2>
+    
+    <div class="result-section">
+        <h3>Uploaded Image</h3>
+        <div class="image-container">
+            <img src="{{ image_url }}" alt="Uploaded image" class="result-image">
+        </div>
+    </div>
+    
+    <div class="result-section">
+        <h3>Prediction</h3>
+        <div class="prediction-result">
+            <p class="result-text">{{ result }}</p>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Go Back</a>
+</div>
+{% endblock %}

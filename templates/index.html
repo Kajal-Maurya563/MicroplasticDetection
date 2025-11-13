@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}Upload Image{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Upload an Image for Detection</h2>
+    <p class="description">Upload an image to detect microplastic particles using our AI model</p>
+    
+    <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+        <div class="file-input-wrapper">
+            <input type="file" name="file" id="file" accept="image/*" required>
+            <label for="file" class="file-label">
+                <span class="file-icon">📁</span>
+                <span class="file-text">Choose an image file</span>
+            </label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Detect</button>
+    </form>
+</div>
+{% endblock %}
