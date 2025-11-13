@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}System Architecture{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>System Architecture</h2>
+    <p class="description">Overview of the Microplastic Detection System architecture and components</p>
+    
+    <div class="architecture-section">
+        <h3>Architecture Diagram</h3>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='images/architecture-diagram.jpg') }}" alt="System Architecture Diagram" class="architecture-image">
+        </div>
+        <p class="image-note">📝 This is a placeholder image. Replace with your actual architecture diagram.</p>
+    </div>
+    
+    <div class="architecture-section">
+        <h3>Key Components</h3>
+        <div class="components-grid">
+            <div class="component-card">
+                <h4>Frontend Layer</h4>
+                <p>HTML/CSS interface with Flask templating for user interactions and image uploads</p>
+            </div>
+            <div class="component-card">
+                <h4>Backend Layer</h4>
+                <p>Flask application handling routing, file uploads, and business logic</p>
+            </div>
+            <div class="component-card">
+                <h4>ML Model</h4>
+                <p>AI-powered microplastic detection model for image analysis</p>
+            </div>
+            <div class="component-card">
+                <h4>Storage</h4>
+                <p>File system storage for uploaded images and processing results</p>
+            </div>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+</div>
+{% endblock %}

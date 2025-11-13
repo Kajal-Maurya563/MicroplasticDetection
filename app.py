@@ -18,6 +18,10 @@ def allowed_file(filename):
 def index():
     return render_template('index.html')
 
+@app.route('/architecture')
+def architecture():
+    return render_template('architecture.html')
+
 @app.route('/predict', methods=['POST'])
 def predict():
     if 'file' not in request.files:
