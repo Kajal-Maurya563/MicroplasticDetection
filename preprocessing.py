@@ -1,125 +1,3 @@
-# # # import os
-# # # import numpy as np
-# # # from PIL import Image
-
-# # # def process_and_save(upload_path, out_folder, original_filename):
-# # #     """
-# # #     Minimal preprocessing for 32x32 model:
-# # #     - Crops/resizes image to 32x32
-# # #     - Returns as numpy array ready for prediction
-# # #     """
-# # #     try:
-# # #         img = Image.open(upload_path)
-# # #         # Crop or resize to 32x32
-# # #         img = img.resize((32, 32))
-# # #         arr = np.array(img, dtype=np.float32) / 255.0  # normalize
-# # #         # Keep channel last for CNN input
-# # #         if arr.ndim == 2:
-# # #             arr = np.expand_dims(arr, axis=-1)
-# # #         arr = np.expand_dims(arr, axis=0)  # batch dim
-# # #         # save processed image (optional)
-# # #         processed_path = os.path.join(out_folder, f"proc_{original_filename}")
-# # #         img.save(processed_path)
-# # #         return arr, processed_path, True, [os.path.basename(processed_path)]
-# # #     except Exception as e:
-# # #         print("Error in process_and_save:", e)
-# # #         return None, None, False, []
-
-
-# # import os
-# # import numpy as np
-# # from PIL import Image
-
-# # def process_and_save(upload_path, out_folder, original_filename):
-# #     """
-# #     Updated preprocessing:
-# #     - If image is already 32x32: no resize, no crop, no extra processing.
-# #     - If not 32x32: resize to 32x32 (simple fallback).
-# #     - Always normalize and return array.
-# #     """
-
-# #     try:
-# #         img = Image.open(upload_path)
-# #         w, h = img.size
-
-# #         # -----------------------------
-# #         # CASE 1: ALREADY 32x32
-# #         # -----------------------------
-# #         if w <= 32 and h <= 32:
-# #             processed_path = upload_path  # no new file
-# #             did_process = False
-# #             arr = np.array(img, dtype=np.float32) / 255.0
-# #         else:
-# #             # ----------------------------------
-# #             # CASE 2: NOT 32x32 → Resize to 32x32
-# #             # ----------------------------------
-# #             img = img.resize((32, 32))
-# #             processed_path = os.path.join(out_folder, f"proc_{original_filename}")
-# #             img.save(processed_path)
-# #             did_process = True
-# #             arr = np.array(img, dtype=np.float32) / 255.0
-
-# #         # Ensure channel last
-# #         if arr.ndim == 2:
-# #             arr = np.expand_dims(arr, axis=-1)
-
-# #         # Add batch dimension
-# #         arr = np.expand_dims(arr, axis=0)
-
-# #         return arr, processed_path, did_process, [os.path.basename(processed_path)]
-
-# #     except Exception as e:
-# #         print("Error in process_and_save:", e)
-# #         return None, None, False, []
-
-
-# import os
-# import numpy as np
-# from PIL import Image
-
-# def process_and_save(upload_path, out_folder, original_filename):
-#     """
-#     Updated preprocessing:
-#     - NO BLUR: uses Image.NEAREST when resizing
-#     - If image is already 32x32 → no resize, no new processed file
-#     - Only resize when needed
-#     - Always returns (1,32,32,C) normalized array
-#     """
-
-#     try:
-#         img = Image.open(upload_path)
-#         w, h = img.size
-
-#         # ----------------------------
-#         # CASE 1: ALREADY 32x32 → NO RESIZE
-#         # ----------------------------
-#         if w <= 34 and h <= 34:
-#             arr = np.array(img, dtype=np.float32) / 255.0
-#             processed_path = upload_path
-#             did_process = False
-
-#         else:
-#             # ----------------------------
-#             # CASE 2: NOT 32x32 → RESIZE USING NEAREST (NO BLUR)
-#             # ----------------------------
-#             img = img.resize((32, 32), Image.NEAREST)
-#             processed_path = os.path.join(out_folder, f"proc_{original_filename}")
-#             img.save(processed_path)
-#             arr = np.array(img, dtype=np.float32) / 255.0
-#             did_process = True
-
-#         # Handle grayscale/RGB
-#         if arr.ndim == 2:
-#             arr = np.expand_dims(arr, axis=-1)
-
-#         arr = np.expand_dims(arr, axis=0)  # batch dimension
-
-#         return arr, processed_path, did_process, [os.path.basename(processed_path)]
-
-#     except Exception as e:
-#         print("Error in process_and_save:", e)
-#         return None, None, False, []
-
 
 # preprocessing.py
 import os
@@ -131,7 +9,7 @@ from PIL import Image
 
 # Model input
 TARGET_SIZE = (32, 32)   # training used 32x32
-MIN_W = 152              # original threshold you used earlier (kept as high-size threshold)
+MIN_W = 152              # original threshold  (kept as high-size threshold)
 MIN_H = 76               # but we will only require > TARGET for cropping; keep these as safety
 # For your request: crop only when image > TARGET_SIZE (32x32)
 # detection params
@@ -167,8 +45,7 @@ def _expand_box(box, img_w, img_h, margin=MARGIN):
 
 def _detect_boxes(gray):
     """Adaptive threshold + contours to find candidate boxes, no blurring applied."""
-    # small gaussian blur commented out / removed per your no-blur requirement
-    # use adaptive threshold - invert so objects become white
+    
     th = cv2.adaptiveThreshold(gray, 255,
                                cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
                                cv2.THRESH_BINARY_INV,
