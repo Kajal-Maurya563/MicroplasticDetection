@@ -10,13 +10,13 @@
     <header>
         <div class="container">
             <h1>🔬 Microplastic Detection System</h1>
-            <p class="tagline">Advanced AI-Powered Analysis</p>
+            <p class="tagline">CNN + SVM based model for holographic images</p>
             <nav class="nav">
-                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
-                <a href="{{ url_for('architecture') }}" class="nav-link">Architecture</a>
+                <a href="{{ url_for('routes.index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('routes.architecture') }}" class="nav-link">Architecture</a>
             </nav>
         </div>
-    </header>
+    </header> 
 
     <main class="container">
         {% block content %}{% endblock %}

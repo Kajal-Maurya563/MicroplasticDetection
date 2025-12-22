@@ -5,18 +5,34 @@
 {% block content %}
 <div class="card">
     <h2>Upload an Image for Detection</h2>
-    <p class="description">Upload an image to detect microplastic particles using our AI model</p>
+    <p class="description">Upload a holograohic image to detect microplastic particles</p>
     
-    <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ url_for('routes.predict') }}" method="POST" enctype="multipart/form-data">
         <div class="file-input-wrapper">
             <input type="file" name="file" id="file" accept="image/*" required>
             <label for="file" class="file-label">
                 <span class="file-icon">📁</span>
-                <span class="file-text">Choose an image file</span>
+                <span class="file-text" id="file-text">Choose an image file</span>
             </label>
         </div>
         
         <button type="submit" class="btn btn-primary">Detect</button>
     </form>
+
+    {% if prediction %}
+    <div class="card" style="margin-top:1rem;">
+        <h3>Last result</h3>
+        <p>{{ prediction }}</p>
+    </div>
+    {% endif %}
 </div>
+
+<script>
+const input = document.getElementById('file');
+const text = document.getElementById('file-text');
+input.addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    text.textContent = f ? f.name : 'Choose an image file';
+});
+</script>
 {% endblock %}

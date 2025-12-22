@@ -8,35 +8,37 @@
     <p class="description">Overview of the Microplastic Detection System architecture and components</p>
     
     <div class="architecture-section">
-        <h3>Architecture Diagram</h3>
+        <h3>CNN Architecture Diagram</h3>
         <div class="image-container">
-            <img src="{{ url_for('static', filename='images/architecture-diagram.jpg') }}" alt="System Architecture Diagram" class="architecture-image">
+            <img src="{{ url_for('static', filename='images/image3.png') }}" class="architecture-image">
         </div>
-        <p class="image-note">📝 This is a placeholder image. Replace with your actual architecture diagram.</p>
+        <p class="image-note">Architecture of Model</p>
     </div>
     
     <div class="architecture-section">
         <h3>Key Components</h3>
         <div class="components-grid">
             <div class="component-card">
-                <h4>Frontend Layer</h4>
-                <p>HTML/CSS interface with Flask templating for user interactions and image uploads</p>
+                <h4>CNN - extractor</h4>
+                <p>The Convolutional Neural Network (CNN) acts as the core feature extractor for the microplastic holographic dataset.It extracts robust 256-dimensional deep features that capture shape, texture, and subtle variations.</p>
             </div>
             <div class="component-card">
-                <h4>Backend Layer</h4>
-                <p>Flask application handling routing, file uploads, and business logic</p>
+                <h4>SVM - Predictor</h4>
+                <p>The Support Vector Machine (SVM) with an RBF kernel is trained on the deep features extracted by the CNN. SVM excels at handling noisy and overlapping datasets, boosting the robustness and generalization capability of the system.</p>
             </div>
             <div class="component-card">
-                <h4>ML Model</h4>
-                <p>AI-powered microplastic detection model for image analysis</p>
+                <h4>Flask Based Web Application</h4>
+                <p>The UI provides a simple and intuitive workflow for microplastic detection for holographic images. The UI is designed to be lightweight, responsive, and suitable for academic demonstrations, research labs, and dataset testing.</p>
             </div>
             <div class="component-card">
-                <h4>Storage</h4>
-                <p>File system storage for uploaded images and processing results</p>
+                <h4>Accuracy & Evaluation Metrics</h4>
+                <p>The hybrid CNN-SVM model demonstrates good and stable performance across validation and test sets. The validation accuracy is 75.81%, while the test accuracy is 74.34%, with balanced precision, recall, and F1-scores for both classes.</p>
             </div>
         </div>
     </div>
     
-    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+
+<a href="{{ url_for('routes.index') }}" class="btn btn-secondary">Back to Home</a>
+
 </div>
 {% endblock %}

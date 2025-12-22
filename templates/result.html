@@ -5,21 +5,53 @@
 {% block content %}
 <div class="card">
     <h2>Detection Result</h2>
-    
+
     <div class="result-section">
-        <h3>Uploaded Image</h3>
-        <div class="image-container">
-            <img src="{{ image_url }}" alt="Uploaded image" class="result-image">
+        <h3>Uploaded Image & Processed Image</h3>
+
+        <p><strong>Uploaded file:</strong> {{ uploaded_filename }}</p>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px;">
+                <h4>Original</h4>
+                <div class="image-container">
+                    <img src="{{ image_url }}" alt="Uploaded image" class="result-image">
+                </div>
+            </div>
+
+            <div style="flex:1; min-width:200px;">
+                <h4>Processed (preview)</h4>
+                <div class="image-container">
+                    <img src="{{ processed_image_url }}" alt="Processed image" class="result-image">
+                </div>
+                {% if did_process %}
+                    <p style="font-size:0.95rem; color:#444; margin-top:0.5rem;">Preprocessing applied (dark-patch crops / sliding-window).</p>
+                {% else %}
+                    <p style="font-size:0.95rem; color:#444; margin-top:0.5rem;">Image was small — single center crop used.</p>
+                {% endif %}
+            </div>
         </div>
     </div>
-    
+
     <div class="result-section">
         <h3>Prediction</h3>
         <div class="prediction-result">
             <p class="result-text">{{ result }}</p>
+            {% if model_load_error %}
+                <p style="color:darkred;">Model load error: {{ model_load_error }}</p>
+            {% endif %}
+            {% if svm_load_error %}
+                <p style="color:darkred;">SVM load error: {{ svm_load_error }}</p>
+            {% endif %}
+            {% if per_crop_probs %}
+                <p style="font-size:0.9rem;">Sample per-crop probabilities (first 10): {{ per_crop_probs[:10] }}</p>
+            {% endif %}
+            {% if final_score is defined and final_score is not none %}
+                <p style="font-size:0.95rem;">Final combined confidence (max): {{ (final_score*100)|round(2) }}%</p>
+            {% endif %}
         </div>
     </div>
-    
-    <a href="{{ url_for('index') }}" class="btn btn-secondary">Go Back</a>
+
+    <a href="{{ url_for('routes.index') }}" class="btn btn-secondary">Go Back</a>
 </div>
 {% endblock %}
